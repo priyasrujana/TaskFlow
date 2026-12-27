@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Kanban Board</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <h1>TaskFlow</h1>
+            <p>Organize your work. Achieve your goals.</p>
+        </div>
+
+        <div class="add-task">
+            <input type="text" placeholder="Enter a new task">
+
+            <select>
+                <option value="">Select Priority</option>
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+            </select>
+
+            <button type="button">+ Add Task</button>
+        </div>
+    </header>
+
+    <main class="board">
+
+        <!-- To Do Column -->
+        <section class="column">
+            <div class="column-header">
+                <h2>To Do</h2>
+                <span class="count">2</span>
+            </div>
+
+            <div class="task-card">
+                <h3>Complete HTML Assignment</h3>
+                <span class="priority priority-high">High</span>
+                <p>Due: 28 Dec 2026</p>
+            </div>
+
+            <div class="task-card">
+                <h3>Prepare Project Report</h3>
+                <span class="priority priority-medium">Medium</span>
+                <p>Due: 30 Dec 2026</p>
+            </div>
+        </section>
+
+        <!-- In Progress Column -->
+        <section class="column">
+            <div class="column-header">
+                <h2>In Progress</h2>
+                <span class="count">2</span>
+            </div>
+
+            <div class="task-card">
+                <h3>Learn JavaScript</h3>
+                <span class="priority priority-high">High</span>
+                <p>Due: 29 Dec 2026</p>
+            </div>
+
+            <div class="task-card">
+                <h3>Build Personal Portfolio</h3>
+                <span class="priority priority-low">Low</span>
+                <p>Due: 02 Jan 2027</p>
+            </div>
+        </section>
+
+        <!-- Done Column -->
+        <section class="column">
+            <div class="column-header">
+                <h2>Done</h2>
+                <span class="count">2</span>
+            </div>
+
+            <div class="task-card">
+                <h3>Complete CSS Basics</h3>
+                <span class="priority priority-medium">Medium</span>
+                <p>Due: 25 Dec 2026</p>
+            </div>
+
+            <div class="task-card">
+                <h3>Create GitHub Account</h3>
+                <span class="priority priority-low">Low</span>
+                <p>Due: 26 Dec 2026</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
