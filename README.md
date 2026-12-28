@@ -1,9 +1,9 @@
 # TaskFlow – Collaborative Sprint & Kanban Workspace
 
 ## About the Project
-TaskFlow is a simple and user-friendly Kanban task management website developed as part of my Full Stack Web Development Internship.
+TaskFlow is a simple and user-friendly Kanban task management website developed as part of my Full Stack Web Development Internship at SkillMe.
 
-It helps users organize their tasks into three categories:
+It helps users organize and manage their tasks across three categories:
 - To Do
 - In Progress
 - Done
@@ -12,6 +12,7 @@ It helps users organize their tasks into three categories:
 - HTML5
 - CSS3
 - JavaScript
+- Git & GitHub
 
 ## Week 1 Features
 - Three Kanban columns.
@@ -20,12 +21,28 @@ It helps users organize their tasks into three categories:
 - Task creation form interface.
 - Responsive layout.
 
+## Week 2 Features
+- Add new tasks dynamically.
+- Select task priority (High, Medium or Low).
+- Move tasks between Kanban columns.
+- Delete tasks.
+- Automatically update task counts.
+- Input validation for empty task names and priority selection.
+
 ## Project Structure
-- index.html – Website structure.
-- style.css – Website styling.
-- script.js – JavaScript functionality.
+- `index.html` – Website structure.
+- `style.css` – Website styling.
+- `script.js` – JavaScript functionality.
+
+## How to Run the Project
+1. Download or clone this repository.
+2. Open the TaskFlow folder in VS Code.
+3. Open `index.html` in your browser.
+4. Start adding, moving and deleting tasks!
 
 ## Developer
 Priya Srujana
 
 GitHub: https://github.com/priyasrujana
+
+Repository: https://github.com/priyasrujana/TaskFlow
