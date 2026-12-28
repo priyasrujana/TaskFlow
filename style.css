@@ -179,3 +179,35 @@ body {
         grid-template-columns: 1fr;
     }
 }
+/* Week 2 - Task movement buttons */
+
+.task-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.task-actions button {
+    padding: 7px 10px;
+    border: none;
+    border-radius: 6px;
+    background-color: #5546cc;
+    color: white;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.task-actions button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+}
+/* Week 2 - Delete button */
+
+.task-actions .delete-btn {
+    background-color: #dc3545;
+    color: white;
+}
+
+.task-actions .delete-btn:hover {
+    background-color: #b02a37;
+}
