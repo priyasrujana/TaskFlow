@@ -46,3 +46,14 @@ Priya Srujana
 GitHub: https://github.com/priyasrujana
 
 Repository: https://github.com/priyasrujana/TaskFlow
+## Internship
+
+This project was built during the remote [web development internship](https://www.skill-me-intern.in/internships/full-stack-web-development) at [SkillMe](https://www.skill-me-intern.in/).
+
+Each weekly milestone was reviewed and approved by the SkillMe team.
+
+[![SkillMe web development internship](https://img.shields.io/static/v1?label=SkillMe&message=web%20development%20internship&color=4f46e5)](https://www.skill-me-intern.in/portfolio.html?student_id=4723)
+
+**Verified Proof of Work:**
+
+https://www.skill-me-intern.in/portfolio.html?student_id=4723
