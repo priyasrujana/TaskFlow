@@ -12,6 +12,8 @@ It helps users organize and manage their tasks across three categories:
 - HTML5
 - CSS3
 - JavaScript
+- Local Storage
+- Fetch API
 - Git & GitHub
 
 ## Week 1 Features
@@ -29,6 +31,16 @@ It helps users organize and manage their tasks across three categories:
 - Automatically update task counts.
 - Input validation for empty task names and priority selection.
 
+## Week 3 Features
+- Save tasks using Browser Local Storage.
+- Retain tasks after refreshing the browser.
+- Import five sample tasks using JSONPlaceholder API.
+- Display imported tasks in the correct Kanban columns.
+- Handle API errors using try/catch.
+- Display loading messages during API import.
+- Search and filter tasks dynamically.
+- Preserve task changes after adding, moving and deleting tasks.
+
 ## Project Structure
 - `index.html` – Website structure.
 - `style.css` – Website styling.
@@ -38,7 +50,7 @@ It helps users organize and manage their tasks across three categories:
 1. Download or clone this repository.
 2. Open the TaskFlow folder in VS Code.
 3. Open `index.html` in your browser.
-4. Start adding, moving and deleting tasks!
+4. Start adding, moving, searching and deleting tasks!
 
 ## Developer
 Priya Srujana
