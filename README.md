@@ -15,9 +15,16 @@ It helps users organize and manage their tasks across three categories:
 
 **GitHub Repository:** https://github.com/priyasrujana/TaskFlow
 
-## Project Preview
+## Project Screenshots
 
+### TaskFlow Dashboard
 ![TaskFlow Dashboard](screenshots/taskflow-dashboard.png)
+
+### Drag and Drop Highlight
+![Drag and Drop Highlight](screenshots/taskflow-drag-highlight.png)
+
+### Task Successfully Moved
+![Task Successfully Moved](screenshots/taskflow-task-moved.png)
 
 ## Technologies Used
 
