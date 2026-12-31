@@ -1,4 +1,5 @@
-// TaskFlow - Week 3 JavaScript
+// TaskFlow - Week 4 JavaScript
+// Drag and Drop, Local Storage, API Integration and Live Search
 
 // Get HTML elements
 const taskInput = document.getElementById("taskInput");
@@ -55,12 +56,20 @@ function loadTasks() {
     }
 }
 
+// Get column IDs in order
+function columnsArray() {
+    return Array.from(columns).map(function (column) {
+        return column.id;
+    });
+}
+
 // Create task buttons
 function addTaskButtons(taskCard, task) {
 
     const actions = document.createElement("div");
     actions.classList.add("task-actions");
 
+    // Move Left button
     const moveLeftBtn = document.createElement("button");
     moveLeftBtn.textContent = "⬅ Move Left";
     moveLeftBtn.type = "button";
@@ -75,6 +84,7 @@ function addTaskButtons(taskCard, task) {
         }
     });
 
+    // Move Right button
     const moveRightBtn = document.createElement("button");
     moveRightBtn.textContent = "Move Right ➡";
     moveRightBtn.type = "button";
@@ -82,13 +92,14 @@ function addTaskButtons(taskCard, task) {
     moveRightBtn.addEventListener("click", function () {
         const currentIndex = columnsArray().indexOf(task.status);
 
-        if (currentIndex < 2) {
+        if (currentIndex < columnsArray().length - 1) {
             task.status = columnsArray()[currentIndex + 1];
             saveTasks();
             renderTasks();
         }
     });
 
+    // Delete button
     const deleteBtn = document.createElement("button");
     deleteBtn.textContent = "🗑 Delete";
     deleteBtn.type = "button";
@@ -110,15 +121,9 @@ function addTaskButtons(taskCard, task) {
     taskCard.appendChild(actions);
 
     const index = columnsArray().indexOf(task.status);
-    moveLeftBtn.disabled = index === 0;
-    moveRightBtn.disabled = index === 2;
-}
 
-// Get column IDs in order
-function columnsArray() {
-    return Array.from(columns).map(function (column) {
-        return column.id;
-    });
+    moveLeftBtn.disabled = index === 0;
+    moveRightBtn.disabled = index === columnsArray().length - 1;
 }
 
 // Display tasks
@@ -143,12 +148,32 @@ function renderTasks() {
         const taskCard = document.createElement("div");
         taskCard.classList.add("task-card");
 
+        // WEEK 4 - Enable Drag and Drop
+        taskCard.draggable = true;
+
+        taskCard.addEventListener("dragstart", function (event) {
+            event.dataTransfer.setData("text/plain", String(task.id));
+            event.dataTransfer.effectAllowed = "move";
+
+            taskCard.classList.add("dragging");
+        });
+
+        taskCard.addEventListener("dragend", function () {
+            taskCard.classList.remove("dragging");
+
+            columns.forEach(function (column) {
+                column.classList.remove("drag-over");
+            });
+        });
+
         const taskTitle = document.createElement("h3");
         taskTitle.textContent = task.title;
 
         const priorityLabel = document.createElement("span");
         priorityLabel.classList.add("priority");
-        priorityLabel.classList.add("priority-" + task.priority.toLowerCase());
+        priorityLabel.classList.add(
+            "priority-" + task.priority.toLowerCase()
+        );
         priorityLabel.textContent = task.priority;
 
         const dueDate = document.createElement("p");
@@ -158,9 +183,10 @@ function renderTasks() {
         taskCard.appendChild(priorityLabel);
         taskCard.appendChild(dueDate);
 
+        // Keep keyboard-friendly move buttons
         addTaskButtons(taskCard, task);
 
-        const targetColumn = document.querySelector("#" + task.status);
+        const targetColumn = document.getElementById(task.status);
 
         if (targetColumn) {
             targetColumn.querySelector(".task-list").appendChild(taskCard);
@@ -170,10 +196,58 @@ function renderTasks() {
     updateCounts();
 }
 
+// WEEK 4 - Drag and Drop Column Events
+columns.forEach(function (column) {
+
+    // Allow dropping tasks
+    column.addEventListener("dragover", function (event) {
+        event.preventDefault();
+
+        event.dataTransfer.dropEffect = "move";
+
+        column.classList.add("drag-over");
+    });
+
+    // Remove highlight when leaving the column
+    column.addEventListener("dragleave", function (event) {
+
+        if (!column.contains(event.relatedTarget)) {
+            column.classList.remove("drag-over");
+        }
+    });
+
+    // Drop task into another column
+    column.addEventListener("drop", function (event) {
+        event.preventDefault();
+
+        column.classList.remove("drag-over");
+
+        const taskId = event.dataTransfer.getData("text/plain");
+
+        const draggedTask = tasks.find(function (task) {
+            return String(task.id) === taskId;
+        });
+
+        if (!draggedTask) {
+            return;
+        }
+
+        // Update task status
+        draggedTask.status = column.id;
+
+        // Save changes
+        saveTasks();
+
+        // Refresh board
+        renderTasks();
+    });
+});
+
 // Update task counts
 function updateCounts() {
 
     columns.forEach(function (column) {
+
         const count = tasks.filter(function (task) {
             return task.status === column.id;
         }).length;
@@ -233,6 +307,7 @@ if (importBtn) {
         }
 
         try {
+
             const response = await fetch(
                 "https://jsonplaceholder.typicode.com/todos?_limit=5"
             );
@@ -259,7 +334,8 @@ if (importBtn) {
             renderTasks();
 
             if (importMessage) {
-                importMessage.textContent = "5 sample tasks imported successfully!";
+                importMessage.textContent =
+                    "5 sample tasks imported successfully!";
             }
 
         } catch (error) {
@@ -272,6 +348,7 @@ if (importBtn) {
             console.error("Import error:", error);
 
         } finally {
+
             importBtn.disabled = false;
             importBtn.textContent = "Import Sample Tasks";
         }
