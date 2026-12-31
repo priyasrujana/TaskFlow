@@ -1,6 +1,7 @@
 # TaskFlow – Collaborative Sprint & Kanban Workspace
 
 ## About the Project
+
 TaskFlow is a simple and user-friendly Kanban task management website developed as part of my Full Stack Web Development Internship at SkillMe.
 
 It helps users organize and manage their tasks across three categories:
@@ -8,15 +9,29 @@ It helps users organize and manage their tasks across three categories:
 - In Progress
 - Done
 
+## Live Demo
+
+**Live Website:** https://priyasrujana.github.io/TaskFlow/
+
+**GitHub Repository:** https://github.com/priyasrujana/TaskFlow
+
+## Project Preview
+
+![TaskFlow Dashboard](screenshots/taskflow-dashboard.png)
+
 ## Technologies Used
+
 - HTML5
 - CSS3
 - JavaScript
-- Local Storage
+- Browser Local Storage
 - Fetch API
+- Native HTML Drag and Drop API
 - Git & GitHub
+- GitHub Pages
 
 ## Week 1 Features
+
 - Three Kanban columns.
 - Six sample task cards.
 - High, Medium and Low priority labels.
@@ -24,6 +39,7 @@ It helps users organize and manage their tasks across three categories:
 - Responsive layout.
 
 ## Week 2 Features
+
 - Add new tasks dynamically.
 - Select task priority (High, Medium or Low).
 - Move tasks between Kanban columns.
@@ -32,6 +48,7 @@ It helps users organize and manage their tasks across three categories:
 - Input validation for empty task names and priority selection.
 
 ## Week 3 Features
+
 - Save tasks using Browser Local Storage.
 - Retain tasks after refreshing the browser.
 - Import five sample tasks using JSONPlaceholder API.
@@ -41,26 +58,50 @@ It helps users organize and manage their tasks across three categories:
 - Search and filter tasks dynamically.
 - Preserve task changes after adding, moving and deleting tasks.
 
-## Project Structure
-- `index.html` – Website structure.
-- `style.css` – Website styling.
-- `script.js` – JavaScript functionality.
+## Week 4 Features
 
-## How to Run the Project
-1. Download or clone this repository.
+- Drag and drop tasks between Kanban columns.
+- Highlight the target column during dragging.
+- Automatically update task status after dropping.
+- Save task movements using Local Storage.
+- Retain task positions after refreshing the browser.
+- Keep keyboard-friendly task movement buttons.
+- Add visible keyboard focus indicators.
+- Improve mobile responsiveness.
+- Deploy the application using GitHub Pages.
+
+## Project Structure
+
+- `index.html` – Website structure.
+- `style.css` – Website styling and responsive design.
+- `script.js` – JavaScript functionality.
+- `README.md` – Project documentation.
+- `screenshots/` – Project screenshots.
+
+## How to Run the Project Locally
+
+1. Clone or download this repository.
 2. Open the TaskFlow folder in VS Code.
 3. Open `index.html` in your browser.
-4. Start adding, moving, searching and deleting tasks!
+4. Start adding, moving, searching, deleting and importing tasks!
+
+## Deployment
+
+TaskFlow is deployed using GitHub Pages.
+
+**Live URL:** https://priyasrujana.github.io/TaskFlow/
 
 ## Developer
+
 Priya Srujana
 
 GitHub: https://github.com/priyasrujana
 
 Repository: https://github.com/priyasrujana/TaskFlow
+
 ## Internship
 
-This project was built during the remote [web development internship](https://www.skill-me-intern.in/internships/full-stack-web-development) at [SkillMe](https://www.skill-me-intern.in/).
+This project was built during the remote [Full Stack Web Development Internship](https://www.skill-me-intern.in/internships/full-stack-web-development) at [SkillMe](https://www.skill-me-intern.in/).
 
 Each weekly milestone was reviewed and approved by the SkillMe team.
 
